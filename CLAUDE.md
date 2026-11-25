@@ -21,7 +21,7 @@ There is no build, lint, or test command — the project has none configured.
 
 Three files, single global scope, no modules:
 
-- `index.html` — DOM shell: `#board` canvas (300×600, 10×20 grid at `BLOCK=30`px), `#next-canvas` preview, HUD spans (`#score`, `#lines`, `#level`), and `#overlay` for pause/game-over.
+- `index.html` — DOM shell: `#board` canvas (300×600, 10×20 grid at `BLOCK=30`px), `#next-canvas` preview, HUD spans (`#score`, `#lines`, `#level`), `#overlay` for game-over, and `#pause-overlay` for the pause menu.
 - `style.css` — dark/retro arcade theme.
 - `game.js` — all logic, procedural style, driven by module-level mutable state (`board`, `current`, `next`, `score`, `lines`, `level`, `paused`, `gameOver`, `dropInterval`, etc.) rather than a class or state container.
 
@@ -39,8 +39,9 @@ Key mechanics, all in `game.js`:
 - **Ghost piece**: `ghostY()` projects the landing row; drawn via `drawBlock(..., alpha=0.2)`.
 - **Skins**: `SKINS` (`retro`/`neon`/`pastel`/`pixel`) each hold a `colors` palette (same 9-entry index as `COLORS`) and a `style` name. `drawBlock()` looks up the active `skin` and dispatches to `drawFlatBlock`/`drawNeonBlock`/`drawPastelBlock`/`drawPixelBlock`; `globalAlpha`/`shadowBlur` are reset after every block so the ghost piece and later draws aren't affected. Active skin persists in `localStorage` (`tetris-skin`) via `applySkin()`/`initSkin()`, mirrors the light/dark theme pattern, and toggles a `body.skin-<name>` class (see `style.css` for the per-skin `--board-bg`/`--board-border`/`--grid-line` overrides, combined with `body.light`). Changing the `#skin-select` dropdown re-renders `draw()`/`drawNext()` immediately, even while paused.
 - **Highscores/combo**: `combo` counts consecutive `lockPiece()` calls whose `clearLines()` cleared at least one line, resetting to 0 on a clear-less lock; `comboMax` tracks the run's peak. Top-5 scores persist to `localStorage` (`tetris-highscores`, array of `{name, score, lines, combo, date}`); best combo/max lines persist to `tetris-stats` (`{bestCombo, maxLines}`). `endGame()` checks `qualifiesForHighscore()` to show the name-entry form (`#name-entry`); `renderHighscores()` always uses `textContent` (never `innerHTML`) to render names. A `#start-overlay` screen (shown before the first `init()`, via the `#play-btn` handler) and the game-over `#overlay` both render the table and expose a reset button (`resetHighscores()`, gated by `confirm()`). The global `keydown` listener bails out early when `document.activeElement` is an `INPUT`/`TEXTAREA`, so typing a name never triggers game controls.
+- **Pause menu**: `togglePause()` (bound to `KeyP` and `Escape`) shows/hides `#pause-overlay` (separate from the game-over `#overlay`) with Reanudar/Reiniciar/Ver controles buttons and a `#start-level-select` (1–10). Resuming resets `lastTime`/`dropAccum` to avoid a drop jump. The keydown handler returns early while `paused` (or `gameOver`), blocking movement/rotation/drop input. Start level persists in `localStorage` (`tetris-start-level`, read via `getStartLevel()`) and is applied to `level`/`dropInterval` in `init()`.
 
-Input is a single `keydown` listener switching on `e.code` (arrows, `KeyX` to rotate, `Space` for hard drop, `KeyP` to pause).
+Input is a single `keydown` listener switching on `e.code` (arrows, `KeyX` to rotate, `Space` for hard drop, `KeyP`/`Escape` to pause).
 
 ### Tunable constants (top of `game.js`)
 

@@ -79,13 +79,24 @@ const overlayMaxLines = document.getElementById('overlay-max-lines');
 const highscoreList = document.getElementById('highscore-list');
 const resetScoresBtn = document.getElementById('reset-scores-btn');
 
+const pauseOverlay = document.getElementById('pause-overlay');
+const resumeBtn = document.getElementById('resume-btn');
+const restartBtnPause = document.getElementById('restart-btn-pause');
+const controlsToggleBtn = document.getElementById('controls-toggle-btn');
+const pauseControlsList = document.getElementById('pause-controls-list');
+const sidebarControlsList = document.getElementById('sidebar-controls-list');
+const startLevelSelect = document.getElementById('start-level-select');
+
+pauseControlsList.innerHTML = sidebarControlsList.innerHTML;
+
 const THEME_KEY = 'tetris-theme';
+const START_LEVEL_KEY = 'tetris-start-level';
 const SKIN_KEY = 'tetris-skin';
 const HIGHSCORES_KEY = 'tetris-highscores';
 const STATS_KEY = 'tetris-stats';
 const MAX_HIGHSCORES = 5;
 
-let board, current, next, score, lines, level, paused, gameOver, lastTime, dropAccum, dropInterval, animId, skin;
+let board, current, next, score, lines, level, paused, gameOver, lastTime, dropAccum, dropInterval, animId, skin, startLevel;
 let combo, comboMax;
 
 // gameOver=true hasta el primer init() (botón "Jugar"): bloquea el keydown listener,
@@ -230,6 +241,25 @@ function saveScore() {
   renderHighscores(startHighscoreList, -1);
 }
 
+function getStartLevel() {
+  const saved = parseInt(localStorage.getItem(START_LEVEL_KEY), 10);
+  return saved >= 1 && saved <= 10 ? saved : 1;
+}
+
+function initStartLevelSelect() {
+  for (let i = 1; i <= 10; i++) {
+    const opt = document.createElement('option');
+    opt.value = i;
+    opt.textContent = i;
+    startLevelSelect.appendChild(opt);
+  }
+  startLevelSelect.value = getStartLevel();
+}
+
+startLevelSelect.addEventListener('change', () => {
+  localStorage.setItem(START_LEVEL_KEY, startLevelSelect.value);
+});
+
 function createBoard() {
   return Array.from({ length: ROWS }, () => new Array(COLS).fill(0));
 }
@@ -294,7 +324,7 @@ function clearLines() {
   if (cleared) {
     lines += cleared;
     score += (LINE_SCORES[cleared] || 0) * level;
-    level = Math.floor(lines / 10) + 1;
+    level = startLevel + Math.floor(lines / 10);
     dropInterval = Math.max(100, 1000 - (level - 1) * 90);
     updateHUD();
   }
@@ -520,15 +550,13 @@ function togglePause() {
   if (gameOver) return;
   paused = !paused;
   if (!paused) {
+    pauseOverlay.classList.add('hidden');
     lastTime = performance.now();
+    dropAccum = 0;
     loop(lastTime);
   } else {
     cancelAnimationFrame(animId);
-    overlayTitle.textContent = 'PAUSA';
-    overlayScore.textContent = '';
-    overlayRunStats.textContent = '';
-    nameEntry.classList.add('hidden');
-    overlay.classList.remove('hidden');
+    pauseOverlay.classList.remove('hidden');
   }
 }
 
@@ -554,10 +582,11 @@ function init() {
   board = createBoard();
   score = 0;
   lines = 0;
-  level = 1;
+  startLevel = getStartLevel();
+  level = startLevel;
   paused = false;
   gameOver = false;
-  dropInterval = 1000;
+  dropInterval = Math.max(100, 1000 - (level - 1) * 90);
   dropAccum = 0;
   combo = 0;
   comboMax = 0;
@@ -568,6 +597,7 @@ function init() {
   initSkin();
   overlay.classList.add('hidden');
   nameEntry.classList.add('hidden');
+  pauseOverlay.classList.add('hidden');
   cancelAnimationFrame(animId);
   animId = requestAnimationFrame(loop);
 }
@@ -575,7 +605,7 @@ function init() {
 document.addEventListener('keydown', e => {
   const active = document.activeElement;
   if (active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA')) return;
-  if (e.code === 'KeyP') { togglePause(); return; }
+  if (e.code === 'KeyP' || e.code === 'Escape') { togglePause(); return; }
   if (paused || gameOver) return;
   switch (e.code) {
     case 'ArrowLeft':
@@ -618,3 +648,19 @@ initTheme();
 initSkin();
 renderHighscores(startHighscoreList, -1);
 updateStatsDisplays();
+
+resumeBtn.addEventListener('click', () => {
+  if (paused) togglePause();
+});
+
+restartBtnPause.addEventListener('click', () => {
+  pauseOverlay.classList.add('hidden');
+  init();
+});
+
+controlsToggleBtn.addEventListener('click', () => {
+  const isHidden = pauseControlsList.classList.toggle('hidden');
+  controlsToggleBtn.textContent = isHidden ? 'Ver controles' : 'Ocultar controles';
+});
+
+initStartLevelSelect();
