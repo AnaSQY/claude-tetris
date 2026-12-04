@@ -69,17 +69,7 @@ body.skin-pixel:not(.light) {
   --board-border: #4a4a77;
   --grid-line: #1a1a33;
 }
-body.skin-pastel.light {
-  --board-bg: #fff8f2;
-  --board-border: #e8d5e8;
-  --grid-line: #f5ecf5;
-}
-
-body.skin-pixel.light {
-  --board-bg: #e8e8e8;
-  --board-border: #999;
-  --grid-line: #d0d0d0;
-}
+/* Light: todas las skins (menos neon) usan el fondo de retro (body.light) */
 
 body {
   background: var(--bg);
