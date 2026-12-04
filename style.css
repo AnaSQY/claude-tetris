@@ -51,9 +51,14 @@ body.light {
 /* Neon fuerza fondo oscuro incluso en modo claro (misma especificidad que body.light,
    pero definida después en la hoja, así que gana también con body.light activo). */
 body.skin-neon {
-  --board-bg: #050505;
-  --board-border: #00e5ff;
-  --grid-line: #0a1a1a;
+  --board-bg: #000;
+  --board-border: #3de0d0;
+  --grid-line: #0b2222;
+}
+body.skin-neon #board,
+body.skin-neon #next-canvas {
+  border-radius: 6px;
+  box-shadow: 0 0 14px rgba(61, 224, 208, 0.45);
 }
 
 body.skin-pastel {

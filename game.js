@@ -414,14 +414,16 @@ function drawFlatBlock(context, px, py, s, color) {
 }
 
 function drawNeonBlock(context, px, py, s, color) {
+  // relleno translúcido + borde brillante con glow
   context.fillStyle = color;
-  context.shadowColor = color;
-  context.shadowBlur = 10;
+  context.globalAlpha *= 0.3;
   context.fillRect(px, py, s, s);
-  context.shadowBlur = 0;
-  context.strokeStyle = 'rgba(255,255,255,0.5)';
-  context.lineWidth = 1;
-  context.strokeRect(px + 0.5, py + 0.5, s - 1, s - 1);
+  context.globalAlpha /= 0.3;
+  context.strokeStyle = color;
+  context.shadowColor = color;
+  context.shadowBlur = 12;
+  context.lineWidth = 2;
+  context.strokeRect(px + 1.5, py + 1.5, s - 3, s - 3);
 }
 
 function pathRoundRect(context, x, y, w, h, r) {
