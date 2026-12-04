@@ -87,26 +87,23 @@
       <div class="overlay-box">
         <p id="overlay-title">GAME OVER</p>
         <p id="overlay-score"></p>
-        <p id="overlay-run-stats"></p>
 
         <div id="name-entry" class="name-entry hidden">
-          <input id="name-input" type="text" maxlength="12" placeholder="Tu nombre" />
-          <button id="save-score-btn" type="button">Guardar</button>
-        </div>
-
-        <div class="stats-block">
-          <span>Mejor combo: <strong id="overlay-best-combo">0</strong></span>
-          <span>Máx. líneas: <strong id="overlay-max-lines">0</strong></span>
+          <label class="name-label" for="name-input">¡Nuevo récord! Tu nombre:</label>
+          <div class="name-row">
+            <input id="name-input" type="text" maxlength="12" />
+            <button id="save-score-btn" type="button">Guardar</button>
+          </div>
         </div>
 
         <div class="highscores">
-          <div class="highscores-header">
-            <span class="label">RECORDS</span>
-            <button id="reset-scores-btn" class="link-btn" type="button">Resetear</button>
-          </div>
+          <span class="label top-label">TOP 5</span>
           <ol id="highscore-list" class="highscore-list"></ol>
         </div>
 
+        <p class="stats-line">Mejor combo: <strong id="overlay-best-combo">0</strong> · Líneas máx: <strong id="overlay-max-lines">0</strong></p>
+
+        <button id="reset-scores-btn" class="outline-btn" type="button">Resetear records</button>
         <button id="restart-btn" class="primary-btn">Reiniciar</button>
       </div>
     </div>
@@ -114,9 +111,9 @@
     <div id="pause-overlay" class="overlay hidden">
       <div class="overlay-box pause-box">
         <p class="pause-title">PAUSA</p>
-        <button id="resume-btn" class="primary-btn">Reanudar</button>
-        <button id="restart-btn-pause" class="primary-btn">Reiniciar</button>
-        <button id="controls-toggle-btn" class="primary-btn">Ver controles</button>
+        <button id="resume-btn" class="overlay-btn">Reanudar</button>
+        <button id="restart-btn-pause" class="overlay-btn">Reiniciar</button>
+        <button id="controls-toggle-btn" class="overlay-btn">Ver controles</button>
         <ul id="pause-controls-list" class="controls-list hidden"></ul>
         <div class="level-select-row">
           <label for="start-level-select">Nivel inicial</label>

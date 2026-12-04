@@ -59,10 +59,18 @@ const levelEl = document.getElementById('level');
 const overlay = document.getElementById('overlay');
 const overlayTitle = document.getElementById('overlay-title');
 const overlayScore = document.getElementById('overlay-score');
-const overlayRunStats = document.getElementById('overlay-run-stats');
 const restartBtn = document.getElementById('restart-btn');
 const themeToggle = document.getElementById('theme-toggle');
+const pauseOverlay = document.getElementById('pause-overlay');
+const resumeBtn = document.getElementById('resume-btn');
+const restartBtnPause = document.getElementById('restart-btn-pause');
+const controlsToggleBtn = document.getElementById('controls-toggle-btn');
+const pauseControlsList = document.getElementById('pause-controls-list');
+const sidebarControlsList = document.getElementById('sidebar-controls-list');
+const startLevelSelect = document.getElementById('start-level-select');
 const skinSelect = document.getElementById('skin-select');
+
+pauseControlsList.innerHTML = sidebarControlsList.innerHTML;
 
 const startOverlay = document.getElementById('start-overlay');
 const startHighscoreList = document.getElementById('start-highscore-list');
@@ -79,16 +87,6 @@ const overlayMaxLines = document.getElementById('overlay-max-lines');
 const highscoreList = document.getElementById('highscore-list');
 const resetScoresBtn = document.getElementById('reset-scores-btn');
 
-const pauseOverlay = document.getElementById('pause-overlay');
-const resumeBtn = document.getElementById('resume-btn');
-const restartBtnPause = document.getElementById('restart-btn-pause');
-const controlsToggleBtn = document.getElementById('controls-toggle-btn');
-const pauseControlsList = document.getElementById('pause-controls-list');
-const sidebarControlsList = document.getElementById('sidebar-controls-list');
-const startLevelSelect = document.getElementById('start-level-select');
-
-pauseControlsList.innerHTML = sidebarControlsList.innerHTML;
-
 const THEME_KEY = 'tetris-theme';
 const START_LEVEL_KEY = 'tetris-start-level';
 const SKIN_KEY = 'tetris-skin';
@@ -96,7 +94,7 @@ const HIGHSCORES_KEY = 'tetris-highscores';
 const STATS_KEY = 'tetris-stats';
 const MAX_HIGHSCORES = 5;
 
-let board, current, next, score, lines, level, paused, gameOver, lastTime, dropAccum, dropInterval, animId, skin, startLevel;
+let board, current, next, score, lines, level, paused, gameOver, lastTime, dropAccum, dropInterval, animId, startLevel, skin;
 let combo, comboMax;
 
 // gameOver=true hasta el primer init() (botón "Jugar"): bloquea el keydown listener,
@@ -116,6 +114,25 @@ function initTheme() {
 
 themeToggle.addEventListener('change', () => {
   applyTheme(themeToggle.checked ? 'light' : 'dark');
+});
+
+function getStartLevel() {
+  const saved = parseInt(localStorage.getItem(START_LEVEL_KEY), 10);
+  return saved >= 1 && saved <= 10 ? saved : 1;
+}
+
+function initStartLevelSelect() {
+  for (let i = 1; i <= 10; i++) {
+    const opt = document.createElement('option');
+    opt.value = i;
+    opt.textContent = i;
+    startLevelSelect.appendChild(opt);
+  }
+  startLevelSelect.value = getStartLevel();
+}
+
+startLevelSelect.addEventListener('change', () => {
+  localStorage.setItem(START_LEVEL_KEY, startLevelSelect.value);
 });
 
 function applySkin(name) {
@@ -240,25 +257,6 @@ function saveScore() {
   renderHighscores(highscoreList, idx < MAX_HIGHSCORES ? idx : -1);
   renderHighscores(startHighscoreList, -1);
 }
-
-function getStartLevel() {
-  const saved = parseInt(localStorage.getItem(START_LEVEL_KEY), 10);
-  return saved >= 1 && saved <= 10 ? saved : 1;
-}
-
-function initStartLevelSelect() {
-  for (let i = 1; i <= 10; i++) {
-    const opt = document.createElement('option');
-    opt.value = i;
-    opt.textContent = i;
-    startLevelSelect.appendChild(opt);
-  }
-  startLevelSelect.value = getStartLevel();
-}
-
-startLevelSelect.addEventListener('change', () => {
-  localStorage.setItem(START_LEVEL_KEY, startLevelSelect.value);
-});
 
 function createBoard() {
   return Array.from({ length: ROWS }, () => new Array(COLS).fill(0));
@@ -526,7 +524,6 @@ function endGame() {
   cancelAnimationFrame(animId);
   overlayTitle.textContent = 'GAME OVER';
   overlayScore.textContent = `Puntuación: ${score.toLocaleString()}`;
-  overlayRunStats.textContent = `Combo máx.: ${comboMax} · Líneas: ${lines}`;
 
   const stats = loadStats();
   let statsChanged = false;
@@ -598,8 +595,8 @@ function init() {
   updateHUD();
   initSkin();
   overlay.classList.add('hidden');
-  nameEntry.classList.add('hidden');
   pauseOverlay.classList.add('hidden');
+  nameEntry.classList.add('hidden');
   cancelAnimationFrame(animId);
   animId = requestAnimationFrame(loop);
 }
@@ -633,6 +630,22 @@ document.addEventListener('keydown', e => {
 
 restartBtn.addEventListener('click', init);
 
+resumeBtn.addEventListener('click', () => {
+  if (paused) togglePause();
+});
+
+restartBtnPause.addEventListener('click', () => {
+  pauseOverlay.classList.add('hidden');
+  init();
+});
+
+controlsToggleBtn.addEventListener('click', () => {
+  const isHidden = pauseControlsList.classList.toggle('hidden');
+  controlsToggleBtn.textContent = isHidden ? 'Ver controles' : 'Ocultar controles';
+});
+
+initStartLevelSelect();
+
 playBtn.addEventListener('click', () => {
   startOverlay.classList.add('hidden');
   init();
@@ -650,19 +663,3 @@ initTheme();
 initSkin();
 renderHighscores(startHighscoreList, -1);
 updateStatsDisplays();
-
-resumeBtn.addEventListener('click', () => {
-  if (paused) togglePause();
-});
-
-restartBtnPause.addEventListener('click', () => {
-  pauseOverlay.classList.add('hidden');
-  init();
-});
-
-controlsToggleBtn.addEventListener('click', () => {
-  const isHidden = pauseControlsList.classList.toggle('hidden');
-  controlsToggleBtn.textContent = isHidden ? 'Ver controles' : 'Ocultar controles';
-});
-
-initStartLevelSelect();
