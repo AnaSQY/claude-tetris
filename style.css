@@ -232,7 +232,7 @@ kbd {
   color: var(--overlay-score);
 }
 
-#restart-btn {
+.overlay-btn {
   margin-top: 8px;
   background: var(--btn-bg);
   color: var(--btn-text);
@@ -246,6 +246,85 @@ kbd {
   transition: background 0.15s;
 }
 
-#restart-btn:hover {
+.overlay-btn:hover {
   background: var(--btn-hover);
+}
+
+/* ---- Menú de pausa ---- */
+#pause-overlay {
+  background: rgba(10, 10, 20, 0.6);
+  backdrop-filter: blur(8px);
+}
+
+.pause-box {
+  width: 180px;
+  gap: 10px;
+}
+
+.pause-title {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: 6px;
+  margin-bottom: 8px;
+  color: var(--overlay-title);
+}
+
+.pause-box .overlay-btn {
+  width: 100%;
+  margin-top: 0;
+  padding: 10px 0;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.pause-box .overlay-btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.controls-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.controls-list.hidden {
+  display: none;
+}
+
+.controls-list li {
+  font-size: 12px;
+  color: var(--control-text);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  justify-content: center;
+}
+
+.level-select-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.level-select-row label {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--label-color);
+}
+
+.level-select-row select {
+  background: var(--kbd-bg);
+  color: var(--kbd-text);
+  border: 1px solid var(--kbd-border);
+  border-radius: 4px;
+  padding: 6px 8px;
+  font-size: 15px;
+  border-radius: 6px;
 }
