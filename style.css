@@ -61,10 +61,13 @@ body.skin-neon #next-canvas {
   box-shadow: 0 0 14px rgba(61, 224, 208, 0.45);
 }
 
-body.skin-pastel {
-  --board-bg: #2a2436;
-  --board-border: #dcb8e8;
-  --grid-line: #352d44;
+/* Dark: todas las skins (menos neon) comparten fondo/borde azul oscuro */
+body.skin-retro:not(.light),
+body.skin-pastel:not(.light),
+body.skin-pixel:not(.light) {
+  --board-bg: #141429;
+  --board-border: #4a4a77;
+  --grid-line: #1a1a33;
 }
 body.skin-pastel.light {
   --board-bg: #fff8f2;
@@ -72,11 +75,6 @@ body.skin-pastel.light {
   --grid-line: #f5ecf5;
 }
 
-body.skin-pixel {
-  --board-bg: #141414;
-  --board-border: #555;
-  --grid-line: #262626;
-}
 body.skin-pixel.light {
   --board-bg: #e8e8e8;
   --board-border: #999;
