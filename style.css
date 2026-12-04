@@ -577,3 +577,37 @@ kbd {
   padding: 14px 44px;
   font-size: 18px;
 }
+
+/* ---- Game over: ajustes de diseño ---- */
+#overlay .overlay-box { width: 300px; }
+
+#overlay #overlay-title { font-size: 40px; letter-spacing: 6px; }
+
+#overlay .name-label { font-size: 18px; font-weight: 700; }
+
+#overlay .name-row { gap: 10px; }
+
+#overlay #name-input {
+  width: 190px;
+  font-family: 'Courier New', Courier, monospace;
+  text-transform: uppercase;
+}
+
+#overlay #name-input::placeholder { color: var(--label-color); }
+
+#overlay .top-label { font-size: 13px; color: var(--label-color); }
+
+#overlay .highscore-list li { color: var(--text); }
+
+#overlay .highscore-list li.hs-placeholder { color: var(--text); }
+
+#overlay .highscore-list li.hs-placeholder::before,
+#overlay .highscore-list li:not(.highscore-empty)::before {
+  color: var(--label-color);
+}
+
+#overlay .stats-line { font-size: 15px; }
+
+#overlay .stats-line strong { font-weight: 400; }
+
+#overlay .outline-btn { font-size: 12px; font-weight: 400; padding: 5px 12px; }

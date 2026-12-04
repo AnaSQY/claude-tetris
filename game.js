@@ -204,7 +204,8 @@ function qualifiesForHighscore(sc) {
 function renderHighscores(listEl, highlightIndex) {
   const list = loadHighscores();
   listEl.textContent = '';
-  if (list.length === 0) {
+  const padSlots = !!listEl.closest('#overlay');
+  if (list.length === 0 && !padSlots) {
     const li = document.createElement('li');
     li.className = 'highscore-empty';
     li.textContent = 'Sin puntuaciones aún';
@@ -224,6 +225,21 @@ function renderHighscores(listEl, highlightIndex) {
     li.appendChild(sc);
     listEl.appendChild(li);
   });
+  if (padSlots) {
+    for (let i = list.length; i < 5; i++) {
+      const li = document.createElement('li');
+      li.classList.add('hs-placeholder');
+      const name = document.createElement('span');
+      name.className = 'hs-name';
+      name.textContent = '---';
+      const sc = document.createElement('span');
+      sc.className = 'hs-score';
+      sc.textContent = '0';
+      li.appendChild(name);
+      li.appendChild(sc);
+      listEl.appendChild(li);
+    }
+  }
 }
 
 function updateStatsDisplays() {
