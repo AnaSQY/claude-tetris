@@ -337,13 +337,10 @@ kbd {
 }
 
 /* ---- Formulario de nombre (nueva puntuación) ---- */
-#overlay-run-stats {
-  font-size: 12px;
-  color: var(--control-text);
-}
-
 .name-entry {
   display: flex;
+  flex-direction: column;
+  align-items: center;
   gap: 8px;
   width: 100%;
 }
@@ -352,24 +349,38 @@ kbd {
   display: none;
 }
 
+.name-label {
+  font-size: 14px;
+  color: var(--overlay-score);
+}
+
+.name-row {
+  display: flex;
+  gap: 8px;
+}
+
 #name-input {
-  flex: 1;
+  width: 140px;
   min-width: 0;
   background: var(--kbd-bg);
   border: 1px solid var(--kbd-border);
-  border-radius: 4px;
-  padding: 8px 10px;
+  border-radius: 6px;
+  padding: 10px;
   color: var(--text);
-  font-size: 13px;
+  font-size: 14px;
+}
+
+#name-input:focus {
+  outline: 2px solid var(--btn-bg);
 }
 
 #save-score-btn {
   background: var(--btn-bg);
   color: var(--btn-text);
   border: none;
-  border-radius: 4px;
-  padding: 8px 14px;
-  font-size: 12px;
+  border-radius: 6px;
+  padding: 10px 16px;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
   transition: background 0.15s;
@@ -377,4 +388,73 @@ kbd {
 
 #save-score-btn:hover {
   background: var(--btn-hover);
+}
+
+/* ---- Game over: layout ---- */
+#overlay .overlay-box {
+  width: 260px;
+  gap: 14px;
+}
+
+#overlay .highscores {
+  align-items: center;
+}
+
+#overlay .top-label {
+  letter-spacing: 3px;
+}
+
+#overlay .highscore-list {
+  width: 100%;
+  counter-reset: hs;
+  gap: 2px;
+}
+
+#overlay .highscore-list li {
+  background: none;
+  padding: 2px 4px;
+  font-size: 15px;
+}
+
+#overlay .highscore-list li:not(.highscore-empty)::before {
+  counter-increment: hs;
+  content: counter(hs) '.';
+  margin-right: 12px;
+}
+
+#overlay .highscore-list .hs-name {
+  flex: 1;
+  text-align: left;
+}
+
+#overlay .highscore-list li.highscore-new {
+  background: var(--value-color);
+  border-radius: 3px;
+}
+
+.stats-line {
+  font-size: 12px;
+  color: var(--label-color);
+}
+
+.outline-btn {
+  background: none;
+  color: var(--label-color);
+  border: 1px solid var(--kbd-border);
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.outline-btn:hover {
+  color: var(--overlay-title);
+  border-color: var(--overlay-title);
+}
+
+#overlay .primary-btn {
+  margin-top: 6px;
+  padding: 14px 44px;
+  font-size: 18px;
 }

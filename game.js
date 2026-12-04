@@ -40,7 +40,6 @@ const levelEl = document.getElementById('level');
 const overlay = document.getElementById('overlay');
 const overlayTitle = document.getElementById('overlay-title');
 const overlayScore = document.getElementById('overlay-score');
-const overlayRunStats = document.getElementById('overlay-run-stats');
 const restartBtn = document.getElementById('restart-btn');
 const themeToggle = document.getElementById('theme-toggle');
 
@@ -376,7 +375,6 @@ function endGame() {
   cancelAnimationFrame(animId);
   overlayTitle.textContent = 'GAME OVER';
   overlayScore.textContent = `Puntuación: ${score.toLocaleString()}`;
-  overlayRunStats.textContent = `Combo máx.: ${comboMax} · Líneas: ${lines}`;
 
   const stats = loadStats();
   let statsChanged = false;
@@ -408,7 +406,6 @@ function togglePause() {
     cancelAnimationFrame(animId);
     overlayTitle.textContent = 'PAUSA';
     overlayScore.textContent = '';
-    overlayRunStats.textContent = '';
     nameEntry.classList.add('hidden');
     overlay.classList.remove('hidden');
   }
